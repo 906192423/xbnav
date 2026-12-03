@@ -34,6 +34,7 @@ svg { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width:
 .service-icon svg { width: 22px; height: 22px; }
 .icon-green { background: #e8f4ec; color: #357551; }
 .icon-orange { background: #fff0e7; color: #c36732; }
+.icon-red { background: #fbe9e9; color: #b94b4b; }
 .icon-blue { background: #e8f1fb; color: #4776aa; }
 .icon-purple { background: #f0ebf7; color: #775a9b; }
 .service-info h2 { margin: 0; font-size: 15px; line-height: 1.4; font-weight: 650; }

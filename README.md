@@ -1,6 +1,6 @@
 # XB Home Navigator
 
-静态家庭服务导航页，部署地址为 `https://xbnav.daliwyz.com`。页面通过 Cloudflare 公共 DNS-over-HTTPS 查询 `port.<hostname>` TXT 记录，并在浏览器中拼出当前 NATMap 端口。
+静态家庭服务导航页，部署地址为 `https://xbnav.daliwyz.com`。服务在 `public/src/app.js` 的配置数组中维护。NAS、GitLab、Harbor 和 Sub2 共用 `port.xbnas.daliwyz.com`，OpenVPN 单独读取自己的 UDP 端口记录。
 
 ## Cloudflare Pages
 
@@ -8,11 +8,12 @@
 
 ## DNS 记录约定
 
-NATMap 通知脚本维护以下 DNS-only 记录：
+NATMap 通知脚本维护 NAS 与 VPN 的动态记录：
 
-- `xbnas.daliwyz.com`、`xbgitlab.daliwyz.com`、`xbsub2.daliwyz.com` 和 `xbvpn.daliwyz.com` 的 A 记录是当前公网 IPv4。
-- 对应的 `port.<hostname>` TXT 记录是当前映射端口，例如 `port.xbnas.daliwyz.com`。
-- NAS、GitLab、Sub2 使用 HTTPS 链接；OpenVPN 展示 `xbvpn.daliwyz.com:<port>` 的 UDP 地址。浏览器不能验证 UDP 握手是否成功。
+- `xbnas.daliwyz.com` 的 A 记录和 `port.xbnas.daliwyz.com` TXT 记录分别保存 NAS 公网 IPv4 和 TCP 端口。`xbgitlab.daliwyz.com`、`harbor.daliwyz.com` 和 `xbsub2.daliwyz.com` 使用 CNAME 指向 `xbnas.daliwyz.com`，由 NAS 上的 Nginx 按域名转发。
+- `xbvpn.daliwyz.com` 的 A 记录和 `port.xbvpn.daliwyz.com` TXT 记录保存 OpenVPN 公网 IPv4 和 UDP 端口。
+- 路由器的 `natmap-cloudflare-sync.sh` 在开机时读取 NATMap 新生成的状态文件并同步 DNS，NATMap 后续报告映射变化时仍由通知脚本更新。
+- NAS 服务使用 HTTPS；OpenVPN 显示 UDP 地址。浏览器不能验证 UDP 握手是否成功。
 
 ## Local verification
 
